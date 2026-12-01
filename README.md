@@ -59,6 +59,6 @@ To add a case study: copy its `.bundle` into `public/case-studies/`, add it to `
 
 To change the password screen design: edit `lock/lock-template.html`, then run `npm run locks`. The unlock code inside it must stay compatible with `tools/protect.js` in `casestudy1`.
 
-## Still to add
+## Resume
 
-- `public/resume.pdf` — the Resume link downloads this file.
+The Resume link downloads `public/resume.pdf`. To update it, replace that file (keep the name), commit and push.

@@ -8,7 +8,8 @@ export const site = {
   tagline:
     "I untangle revenue critical B2B complex workflows. I sit at the nexus of business, data, and product experience.",
   previously: "Previously at SuperOps, Kynhood",
-  resumeUrl: "/resume.pdf", // drop your resume at public/resume.pdf
+  resumeUrl: "/resume.pdf", // public/resume.pdf — replace the file to update it
+  resumeFileName: "Rashmi - Growth Product Designer.pdf", // name it downloads as
 };
 
 export const nav = [
