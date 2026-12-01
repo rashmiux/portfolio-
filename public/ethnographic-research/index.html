@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<meta charset="utf-8">
+<title>Home and Habitat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A data story on how people, their homes and their habitat coexist with water and sanitation along a lane in Chennai (2022).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: vertical opening (title, map, context) → horizontal chapter track under a pinned map → vertical close (score, notes, partners).
+   Single print-like theme taken from the user's map reference: cream paper, navy ink, mosaic colours. */
+:root{
+  color-scheme: light;
+  --paper:#FFFFFF;      /* page ground */
+  --paper-2:#F3F2EF;    /* lanes and open ground */
+  --sand:#E2E0DA;       /* houses not surveyed */
+  --ink:#14213D;        /* text, rules */
+  --ink-2:#4B5570;      /* secondary text */
+  --muted:#7D7564;      /* captions */
+  --navy:#1B2A4A;
+  --petrol:#2A7F9E;
+  --amber:#F2A541;
+  --red:#D2462A;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font:600 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.ph{background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(20,33,61,.05) 6px 7px);border-left:2px solid var(--amber);padding:2px 0 2px 12px;color:var(--ink-2)}
+.ph::before{content:"Placeholder · ";font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(40px,8vw,96px) 24px}
+.hero .eyebrow{margin-bottom:20px}
+.hero h1{font-size:clamp(56px,13.5vw,196px);line-height:.84;font-weight:900;font-stretch:72%;letter-spacing:-.01em;text-transform:uppercase;color:var(--navy)}
+.hero .sub{margin-top:22px;font:500 clamp(18px,2.4vw,28px)/1.25 var(--display);font-stretch:95%;max-width:30ch}
+.hero .intro{margin-top:24px;max-width:62ch;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:13px;color:var(--ink-2)}
+.meta b{display:block;font:600 11px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero-map{margin-top:clamp(28px,5vw,56px)}
+.hero-map svg{display:block;width:100%;height:auto}
+.caption{font-size:13px;color:var(--muted);margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+
+/* ---------- context ---------- */
+.context{padding-block:clamp(56px,9vw,120px)}
+.context-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
+.context h2{font-size:clamp(32px,5vw,56px);line-height:1;font-weight:800;font-stretch:80%;text-transform:uppercase;margin-bottom:24px}
+.context .prose{display:grid;gap:16px;max-width:62ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--ink)}
+.fact{padding:18px 0 16px;border-bottom:1px solid rgba(20,33,61,.18)}
+.fact:nth-child(odd){padding-right:16px}
+.fact .v{font:800 clamp(40px,5vw,60px)/1 var(--display);font-stretch:80%;color:var(--navy)}
+.fact .l{font-size:13px;color:var(--ink-2);margin-top:6px;max-width:22ch}
+
+/* ---------- horizontal sections ---------- */
+.hs{position:relative}
+.hs .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.track{display:flex;will-change:transform}
+.hs-head{width:100%;padding-top:calc(env(safe-area-inset-top,0px) + 20px);display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.hs-head h2{font-size:clamp(22px,3vw,34px);font-weight:800;font-stretch:80%;text-transform:uppercase}
+.progress{display:flex;gap:4px;align-items:center}
+.progress i{display:block;width:16px;height:4px;border-radius:2px;background:rgba(20,33,61,.18);transition:background .3s,width .3s}
+.progress i.on{background:var(--ink);width:28px}
+
+/* chapters */
+.chapters .stage{gap:10px}
+.mapbox{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.mapbox svg{display:block;width:100%;height:100%;max-height:100%}
+.chapters .track{flex:0 0 auto}
+.panel{flex:0 0 100vw;width:100vw;padding:0 var(--gutter-r) calc(env(safe-area-inset-bottom,0px) + 22px) var(--gutter-l)}
+.card{max-width:760px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 32px;border-top:2px solid var(--ink);padding-top:14px}
+.card .k{grid-column:1/-1;display:flex;gap:12px;align-items:baseline}
+.card .k .n{font:800 13px/1 var(--display);color:var(--red);letter-spacing:.06em}
+.card h3{grid-column:1/-1;font-size:clamp(26px,3.6vw,44px);line-height:.98;font-weight:800;font-stretch:78%;text-transform:uppercase}
+.card .q{font-size:13px;color:var(--muted)}
+.card .lead{font-size:16px;line-height:1.5}
+.card .lead strong{font-weight:600}
+.dist{display:grid;gap:10px;align-content:start}
+.bar{display:flex;gap:2px;height:14px}
+.bar span{display:block;height:100%;min-width:3px}
+.bar span:first-child{border-radius:3px 0 0 3px}
+.bar span:last-child{border-radius:0 3px 3px 0}
+.bar span:only-child{border-radius:3px}
+.legend{display:grid;gap:5px;font-size:13px}
+.legend div{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:2px}
+.legend .c{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.legend .ns{color:var(--muted)}
+
+/* map styling */
+.house{stroke:var(--paper);stroke-width:1.1;stroke-linejoin:round;transition:fill .55s ease}
+.open{fill:var(--paper-2);stroke:var(--paper);stroke-width:1}
+.house.verify{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 2}
+.house.hl{stroke:var(--ink);stroke-width:2}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:4px;max-width:240px;opacity:0;transition:opacity .12s;transform:translate(-50%,calc(-100% - 12px))}
+.tip b{display:block;font-weight:600}
+.tip .s{color:#C9BFA6;font-size:12px}
+
+/* ---------- infographics, option C: the map runs across the section at a gentle tilt; heading, chart and key sit in the empty corner ---------- */
+.viz{padding-block:clamp(48px,7vw,96px) clamp(16px,3vw,32px)}
+.over{position:relative;min-height:min(88vh,800px)}
+.over .mapbox{position:absolute;inset:0}
+.over .mapbox svg{display:block;width:100%;height:100%}
+.over .info{position:relative;width:min(34%,400px);display:grid;gap:12px;align-content:start;background:rgba(255,255,255,.9);padding:0 14px 14px 0;z-index:2}
+.viz h2{font-size:clamp(28px,3.8vw,46px);line-height:1;font-weight:800;font-stretch:80%;text-transform:uppercase}
+.viz-lede{color:var(--ink-2);font-size:14px;max-width:42ch}
+.viz-fig svg{display:block;width:100%;height:auto;overflow:visible}
+.viz-fig svg text{font-family:var(--body);fill:var(--ink)}
+.viz-fig [data-cat]{transition:opacity .2s;cursor:pointer}
+.viz-fig svg.dim [data-cat]{opacity:.16}.viz-fig svg.dim [data-cat].on{opacity:1}
+.viz-fig .in{font:800 30px var(--display);font-stretch:85%;fill:#fff;pointer-events:none}
+.viz-fig .hub1{font:800 64px var(--display);font-stretch:80%}
+.viz-fig .hub2{font-size:18px;fill:var(--ink-2)}
+.viz-fig .arc{font-size:15px;letter-spacing:.14em;text-transform:uppercase;fill:var(--ink-2)}
+.viz-fig .hd{font:600 19px var(--body);letter-spacing:.1em;text-transform:uppercase;fill:var(--ink-2)}
+.viz-fig .tg{font:700 26px var(--display);font-stretch:90%}
+.viz-fig .tn{font-size:20px;fill:var(--ink-2)}
+.keys{display:grid;gap:1px}
+.keys button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:5px 8px;border-radius:4px;cursor:pointer;font-size:14px}
+.keys button:hover,.keys button.on{background:#F3F2EF}
+.keys button:focus-visible{outline:2px solid var(--red);outline-offset:0}
+.keys i{width:14px;height:14px;border-radius:2px}
+.keys .c{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.keys.two{grid-template-columns:1fr 1fr;column-gap:12px}
+.kg{display:grid;gap:1px;align-content:start}
+.keys .grp{font:600 10px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 8px 2px}
+.maptoggle{display:inline-flex;border:1px solid rgba(20,33,61,.2);border-radius:999px;padding:3px;gap:2px;justify-self:start}
+.maptoggle button{all:unset;cursor:pointer;font-size:13px;padding:5px 12px;border-radius:999px;color:var(--ink-2)}
+.maptoggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.maptoggle button:focus-visible{outline:2px solid var(--red)}
+.mapcap{position:absolute;right:0;bottom:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ribhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:12px}
+.ribhead .viz-text{display:grid;gap:12px}
+.ribfull svg{max-height:86vh;margin:0 auto}
+@media (max-width:860px){.ribhead{grid-template-columns:1fr}.ribfull{overflow-x:auto}.ribfull svg{min-width:760px}}
+.viz-note{font-size:13px;color:var(--muted);max-width:62ch;margin-top:8px}
+@media (max-width:860px){.over{height:auto}.over .mapbox{position:relative;height:72vh}.over .info{position:static;width:auto;background:none;padding:0}.mapcap{position:static}}
+@media (prefers-reduced-motion:reduce){.viz-fig [data-cat]{transition:none}}
+
+/* ---------- notes & partners ---------- */
+.notes{padding-block:clamp(40px,6vw,80px)}
+.notes ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;max-width:72ch}
+.notes li{padding-left:22px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--amber);border-radius:2px}
+.partners{padding-block:clamp(40px,6vw,80px) clamp(56px,8vw,100px);border-top:2px solid var(--ink)}
+footer{padding-block:28px calc(env(safe-area-inset-bottom,0px) + 28px);font-size:12px;color:var(--muted)}
+
+@media (max-width:860px){
+  .context-grid{grid-template-columns:1fr}
+  .card{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .hs-head h2{font-size:20px}
+  .mapbox{padding-left:4px;padding-right:4px}
+  .card .lead{font-size:15px}
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.house,.progress i{transition:none}}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <p class="eyebrow">A data story · Chennai · July–December 2022</p>
+  <h1>Home and<br>Habitat</h1>
+  <p class="sub">Where home, water and sanitation meet. And what if the walls between them blur?</p>
+  <p class="intro">From July to December 2022, as part of the Toilet Fellowship, I studied a settlement along a lane in Chennai: where people collect water, how long it takes, where they wash, and where the water goes afterwards. The settlement is not named, so that the data stays anonymous.</p>
+  <div class="meta">
+    <div><b>Place</b>A settlement along a lane, Chennai</div>
+    <div><b>Fieldwork</b>July–December 2022</div>
+    <div><b>Toilet Fellowship</b>Greater Chennai Corporation · IHE Delft · CHEER · Recycle Bin</div>
+  </div>
+  <figure class="hero-map" style="margin-inline:0;margin-bottom:0">
+    <svg id="heroMap" role="img" aria-label="Map of the settlement with each surveyed house coloured by its WASH score"></svg>
+    <figcaption class="caption" id="heroCap"></figcaption>
+  </figure>
+</header>
+
+<section class="context wrap" aria-labelledby="ctx-h">
+  <div class="context-grid">
+    <div>
+      <p class="eyebrow" style="margin-bottom:14px">Context</p>
+      <h2 id="ctx-h">A settlement along one lane</h2>
+      <div class="prose">
+        <p>This data story is about people, their habitat, water and sanitation. It follows 100 households through their homes and the lane they share: where they collect water, how long it takes, where they wash, and where the water goes afterwards.</p>
+        <p>The study was a baseline survey carried out during the Toilet Fellowship, hosted by the Greater Chennai Corporation, IHE Delft, CHEER and Recycle Bin. Of the 325 dwelling units along the lane, 100 households took part.</p><p>For me as a designer, this ethnographic exercise went beyond establishing a baseline. It taught me to observe people and their behaviour, and to see how they are shaped by anthropology, society, culture, economics and much more. Watching people up close, in their own homes, was the most interesting part of the work.</p>
+        <p>Every block on the maps is a dwelling unit. Coloured blocks are surveyed households; grey blocks were not surveyed. The settlement, names and addresses are not published.</p>
+      </div>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<section class="hs chapters" id="chapters" aria-label="What the survey found">
+  <div class="stage">
+    <div class="hs-head wrap" style="max-width:none">
+      <h2>What 100 households told us</h2>
+      <div class="progress" aria-hidden="true"></div>
+    </div>
+    <div class="mapbox"><svg id="storyMap" role="img" aria-label="Map of the settlement coloured by the current theme"></svg></div>
+    <div class="track" id="panels"></div>
+  </div>
+</section>
+
+<section class="viz wrap" aria-labelledby="fan-h">
+  <div class="over">
+    <div class="mapbox"><svg id="mapFan" role="img" aria-label="Map of the settlement: each surveyed house by WASH score"></svg><span class="mapcap">Each house by WASH score · grey: not surveyed</span></div>
+    <div class="info">
+      <p class="eyebrow">In numbers</p>
+      <h2 id="fan-h">WASH scores</h2>
+      <p class="viz-lede">Each household grouped by its total WASH score. Hover a group, the chart or a house.</p>
+      <div class="viz-fig" style="max-width:300px"><svg id="fanViz" role="img" aria-label="Households by WASH score"></svg></div>
+      <div class="keys" id="fanKeys"></div>
+    </div>
+  </div>
+</section>
+
+<section class="viz wrap" aria-labelledby="near-h">
+  <div class="over">
+    <div class="mapbox"><svg id="mapNear" role="img" aria-label="Map: each surveyed house by the closest point of washing or bathing"></svg><span class="mapcap">Each house by the closest point of washing · grey: not surveyed</span></div>
+    <div class="info">
+      <p class="eyebrow">Grey water</p>
+      <h2 id="near-h">How close to home</h2>
+      <p class="viz-lede">The closest point to the living space where any washing or bathing happens. Hover a block, a row or a house.</p>
+      <div class="viz-fig" style="max-width:220px"><svg id="towerViz" role="img" aria-label="Stacked tower of households by how close washing and bathing happen to the living space"></svg></div>
+      <div class="keys" id="nearKeys"></div>
+    </div>
+  </div>
+  <p class="viz-note">A household that washes dishes in the lane but bathes inside counts as within the dwelling. Block heights are to scale; the single-household blocks are drawn at a minimum thickness.</p>
+</section>
+
+<section class="partners wrap" aria-labelledby="partners-h">
+  <h2 id="partners-h">Partners</h2>
+  <p style="max-width:62ch">This study was part of the Toilet Fellowship, hosted by the Greater Chennai Corporation, IHE Delft, CHEER and Recycle Bin, with Madras Medical College. Thanks to the households who opened their homes and routines to this work.</p>
+</section>
+
+<footer class="wrap">Home and Habitat · Rashmi · Toilet Fellowship, Chennai, 2022 · Survey data anonymised; no names or addresses are published.</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const C={navy:'#1B2A4A',petrol:'#2A7F9E',amber:'#F2A541',red:'#D2462A',sand:'#E2E0DA'};
+const THEMES=[
+ {key:'drink',title:'Drinking water',q:'What is the main source of drinking water?',
+  cats:[['packaged','Packaged drinking water',C.petrol],['handpump','Hand pump',C.amber]],
+  lead:d=>`<strong>${d.packaged} of 100</strong> households buy packaged drinking water. ${d.handpump} drink from the hand pump.`},
+ {key:'other',title:'Water for everything else',q:'Where does water for washing, cooking and bathing come from?',
+  cats:[['handpump','Hand pump',C.navy],['bore','Own bore',C.amber],['borrowbore','Borrowed from a bore',C.petrol]],
+  lead:d=>`<strong>${d.handpump} of 100</strong> rely on the shared hand pump. ${d.bore} have their own bore; ${d.borrowbore} borrow from one.`},
+ {key:'collect',title:'Where water is collected',q:'Where is the water collected?',
+  cats:[['slum','Within the settlement',C.navy],['own','Own dwelling',C.amber],['relative',"A relative's house",C.petrol]],
+  lead:d=>`<strong>${d.slum} of 100</strong> collect water from a point in the settlement. ${d.own} collect at home.`},
+ {key:'time',title:'Time spent fetching',q:'How long does it take to collect water, including waiting and coming back?',
+  cats:[['gt30','More than 30 minutes',C.red],['lt30','Less than 30 minutes',C.amber],['zero','No time: water at home',C.petrol]],
+  lead:d=>`<strong>${d.gt30} of 100</strong> households spend more than half an hour on each trip.`},
+ {key:'toilet',title:'Toilets',q:'What kind of toilets do members of the household use?',
+  cats:[['community','Community toilets',C.navy],['open','Open defecation',C.red],['own','Own toilet',C.petrol]],
+  lead:d=>`<strong>${d.community} of 100</strong> use the community toilets. ${d.open} households report open defecation; ${d.own} has its own toilet.`},
+ {key:'grey1',title:'Laundry and dishes',q:'Where is grey water from laundry and washing dishes produced?',
+  cats:[['close','Close to the dwelling',C.navy],['within','Within the dwelling',C.red],['converted','A converted unit',C.amber],['away','Away from the dwelling',C.petrol]],
+  lead:d=>`<strong>${d.close} of 100</strong> wash in the lane or just outside. For ${d.within}, washing happens inside the room where they cook and sleep.`},
+ {key:'grey2',title:'Bathing and toilet waste',q:"Where is water from bathing, urination, menstrual waste and children's stools produced?",
+  cats:[['within','Within the dwelling',C.red],['close','Close to the dwelling',C.navy],['converted','A converted unit',C.amber],['away','Away from the dwelling',C.petrol]],
+  lead:d=>`<strong>${d.within} of 100</strong> households bathe and deal with this waste inside the home.`},
+ {key:'disposal',title:'Where waste water goes',q:'How is grey water disposed of?',
+  cats:[['unsafe','To a place not meant for waste water',C.red]],
+  lead:d=>`<strong>All ${d.unsafe}</strong> households dispose of waste water somewhere not meant for it.`},
+ {key:'handwash',title:'Handwashing',q:'Is there a handwashing facility?',
+  cats:[['none','No handwashing facility',C.red]],
+  lead:d=>`<strong>None</strong> of the 100 households has a handwashing facility.`},
+ {key:'band',title:'The WASH score',q:'Nine recorded indicators, 0–2 points each, out of 18. Water shortage was not recorded.',
+  cats:[['b1','2–3 points',C.red],['b2','4–5 points',C.amber],['b3','6–9 points',C.petrol],['b4','10–14 points',C.navy]],
+  lead:d=>`<strong>${d.b1+d.b2} of 100</strong> households score 5 or less. The highest score is 14.`}
+];
+const band=s=>s<=3?'b1':s<=5?'b2':s<=9?'b3':'b4';
+const NS='http://www.w3.org/2000/svg';
+
+fetch('data/households.json').then(r=>r.json()).then(init);
+
+function init(D){
+  D.households.forEach(h=>h.band=band(h.score));
+  const byHouse=new Map(D.households.filter(h=>h.house).map(h=>[h.house,h]));
+  const counts=t=>{const c={};t.cats.forEach(([k])=>c[k]=0);D.households.forEach(h=>c[h[t.key]]++);return c};
+
+  function drawMap(svg){
+    svg.setAttribute('viewBox',`0 0 ${D.w} ${D.h}`);
+    svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+    const g=document.createElementNS(NS,'g');
+    D.open.forEach(d=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','open');g.appendChild(p)});
+    const paths=[];
+    D.houses.forEach(h=>{
+      const p=document.createElementNS(NS,'path');p.setAttribute('d',h.d);
+      const hh=byHouse.get(h.id);p.setAttribute('class','house'+(hh&&hh.verify?' verify':''));
+      p.style.fill=C.sand;p._h=hh;g.appendChild(p);paths.push(p);
+    });
+    svg.appendChild(g);return paths;
+  }
+  function paint(paths,t){
+    const col=Object.fromEntries(t.cats.map(([k,,c])=>[k,c]));
+    paths.forEach(p=>p.style.fill=p._h?col[p._h[t.key]]:C.sand);
+  }
+  function legendHTML(t,c){
+    const bar=t.cats.filter(([k])=>c[k]>0).map(([k,l,col])=>`<span style="flex:${c[k]};background:${col}" title="${l}: ${c[k]}"></span>`).join('');
+    const rows=t.cats.map(([k,l,col])=>`<div><i style="background:${col}"></i><span>${l}</span><span class="c">${c[k]}</span></div>`).join('');
+    return `<div class="bar" role="img" aria-label="${t.cats.map(([k,l])=>l+' '+c[k]).join(', ')}">${bar}</div><div class="legend">${rows}<div class="ns"><i style="background:${C.sand}"></i><span>Not surveyed</span><span class="c">${D.houses.length-byHouse.size}</span></div></div>`;
+  }
+
+  // facts
+  const mapped=byHouse.size;
+  document.getElementById('facts').innerHTML=[
+    ['325','dwelling units on the base map'],['100','households surveyed'],
+    ['9','WASH indicators recorded, 0–2 points each'],[String(D.households.filter(h=>h.score<=5).length),'households scoring 5 or less out of 18']
+  ].map(([v,l])=>`<div class="fact"><div class="v num">${v}</div><div class="l">${l}</div></div>`).join('');
+
+  // hero map
+  const score=THEMES[THEMES.length-1];
+  const heroPaths=drawMap(document.getElementById('heroMap'));paint(heroPaths,score);
+  document.getElementById('heroCap').innerHTML='<span>Each surveyed house coloured by its WASH score:</span>'+score.cats.map(([k,l,c])=>`<span style="display:inline-flex;gap:6px;align-items:center"><i style="width:11px;height:11px;border-radius:2px;background:${c};display:inline-block"></i>${l}</span>`).join('')+`<span style="display:inline-flex;gap:6px;align-items:center"><i style="width:11px;height:11px;border-radius:2px;background:${C.sand};display:inline-block"></i>Not surveyed</span>`;
+
+  // story panels
+  const panels=document.getElementById('panels');
+  THEMES.forEach((t,i)=>{
+    const c=counts(t);
+    const el=document.createElement('article');el.className='panel';
+    el.innerHTML=`<div class="card"><div class="k"><span class="n">${String(i+1).padStart(2,'0')} / ${THEMES.length}</span><span class="q">${t.q}</span></div><h3>${t.title}</h3><div style="display:grid;gap:12px;align-content:start"><p class="lead">${t.lead(c)}</p></div><div class="dist">${legendHTML(t,c)}</div></div>`;
+    panels.appendChild(el);
+  });
+  const storyPaths=drawMap(document.getElementById('storyMap'));
+  let active=-1;
+  const setActive=i=>{if(i===active)return;active=i;paint(storyPaths,THEMES[i])};
+  setActive(0);
+
+  // tooltip
+  const tip=document.getElementById('tip');
+  function bindTip(paths,themeFn){
+    paths.forEach(p=>{
+      p.addEventListener('pointerenter',e=>{
+        const t=themeFn();p.classList.add('hl');
+        if(p._h){const cat=t.cats.find(([k])=>k===p._h[t.key]);
+          tip.innerHTML=`<b>${cat?cat[1]:''}</b><span class="s">${t.title} · WASH score ${p._h.score}/18${p._h.verify?'<br>Location to be verified':''}</span>`;}
+        else tip.innerHTML='<b>Not surveyed</b>';
+        tip.style.opacity=1;move(e);
+      });
+      p.addEventListener('pointermove',move);
+      p.addEventListener('pointerleave',()=>{p.classList.remove('hl');tip.style.opacity=0});
+    });
+  }
+  function move(e){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'}
+  bindTip(heroPaths,()=>score);bindTip(storyPaths,()=>THEMES[active]);
+  addEventListener('scroll',()=>{tip.style.opacity=0},{passive:true});
+
+  // horizontal sections
+  setupHS(document.getElementById('chapters'),THEMES.length,setActive);
+  G.drawMap=drawMap;G.D=D;
+  buildViz(D);
+
+}
+
+
+const G={};
+const FADE='#EFEEEA';
+function shade(hex,f){const n=parseInt(hex.slice(1),16),m=v=>Math.round(v*(1+f));return`rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`}
+function tipAt(e,html){const t=document.getElementById('tip');if(html!=null)t.innerHTML=html;t.style.opacity=1;t.style.left=e.clientX+'px';t.style.top=e.clientY+'px'}
+function tipOff(){document.getElementById('tip').style.opacity=0}
+// a horizontal map that can show one category only; hovering a house reports its category
+function linkedMap(id,key,cats,title,onFocus,mapCat=c=>c,toCat=v=>v){
+  const svg=document.getElementById(id),paths=G.drawMap(svg);
+  {const inner=svg.lastChild,outer=document.createElementNS('http://www.w3.org/2000/svg','g'),D=G.D;
+   inner.setAttribute('transform',`rotate(26 ${D.w/2} ${D.h/2})`);svg.appendChild(outer);outer.appendChild(inner);
+   const dsp=svg.style.display;svg.style.display='block';const b=outer.getBBox(),p=8,ext=b.width*.3;svg.style.display=dsp;svg.setAttribute('viewBox',`${b.x-p-ext} ${b.y-p} ${b.width+2*p+ext} ${b.height+2*p}`);svg.setAttribute('preserveAspectRatio','xMaxYMid meet')}
+  const col=Object.fromEntries(cats.map(([k,,c])=>[k,c])),lab=Object.fromEntries(cats.map(([k,l])=>[k,l]));
+  const show=c=>{const want=c==null?null:mapCat(c);paths.forEach(p=>{const v=p._h&&p._h[key];p.style.fill=!p._h?C.sand:(c==null||v===want)?col[v]:FADE})};
+  paths.forEach(p=>{
+    p.addEventListener('pointerenter',e=>{p.classList.add('hl');
+      if(p._h){const v=p._h[key];onFocus(toCat(v));tipAt(e,`<b>${lab[v]}</b><span class="s">${title}${p._h.verify?'<br>Location to be verified':''}</span>`)}
+      else tipAt(e,'<b>Not surveyed</b>')});
+    p.addEventListener('pointermove',e=>tipAt(e));
+    p.addEventListener('pointerleave',()=>{p.classList.remove('hl');tipOff();if(p._h)onFocus(null)});
+  });
+  show(null);return{show};
+}
+// legend rows that drive the same focus
+function keyRows(id,rows,onFocus,group){
+  const box=document.getElementById(id);let html='';
+  const btn=r=>`<button type="button" data-cat="${r.cat}"><i style="background:${r.c}"></i><span>${r.l}</span><span class="c">${r.v}</span></button>`;
+  if(group){let open=false;rows.forEach(r=>{if(r.grp){if(open)html+='</div>';html+=`<div class="kg"><div class="grp">${r.grp}</div>`;open=true}html+=btn(r)});if(open)html+='</div>'}
+  else rows.forEach(r=>html+=btn(r));
+  box.innerHTML=html;const btns=[...box.querySelectorAll('button')];
+  btns.forEach(b=>{const on=()=>onFocus(b.dataset.cat),off=()=>onFocus(null);
+    b.addEventListener('pointerenter',on);b.addEventListener('pointerleave',off);b.addEventListener('focus',on);b.addEventListener('blur',off)});
+  return{show:c=>btns.forEach(b=>b.classList.toggle('on',b.dataset.cat===c))};
+}
+function chartFocus(svg){const els=[...svg.querySelectorAll('[data-cat]')];return{show:c=>{svg.classList.toggle('dim',c!=null);els.forEach(e=>e.classList.toggle('on',e.dataset.cat===c))}}}
+function bindChart(svg,onFocus,tipOf){svg.querySelectorAll('[data-cat]').forEach(el=>{
+  el.addEventListener('pointerenter',e=>{onFocus(el.dataset.cat);tipAt(e,tipOf(el.dataset.cat))});
+  el.addEventListener('pointermove',e=>tipAt(e));
+  el.addEventListener('pointerleave',()=>{onFocus(null);tipOff()})})}
+function section(parts){return c=>parts.forEach(p=>p.show(c))}
+
+function buildViz(D){
+  const H=D.households;
+  H.forEach(h=>h.near=['within','close','converted','away'].find(k=>h.grey1===k||h.grey2===k));
+  const GL=[['within','Within the dwelling',C.red],['close','Close to the dwelling',C.navy],['converted','A converted unit',C.amber],['away','Away from the dwelling',C.petrol]];
+
+  /* ---- WASH score fan ---- */
+  {
+    const BL=[['b1','2–3 points',C.red],['b2','4–5 points',C.amber],['b3','6–9 points',C.petrol],['b4','10–14 points',C.navy]];
+    const rows=BL.map(([k,l,c])=>({cat:k,l,c,v:H.filter(h=>h.band===k).length}));
+    const tot=rows.reduce((t,r)=>t+r.v,0),max=Math.max(...rows.map(r=>r.v));
+    const W=720,cx=360,cy=360,r0=104,sweep=320,a0=-90,padA=1.2,reach=v=>178+Math.sqrt(v/max)*172;
+    const pt=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+    const wedge=(r1,r2,s0,s1)=>{const [a,b]=pt(r1,s0),[c,d]=pt(r2,s0),[e,f]=pt(r2,s1),[g,h]=pt(r1,s1),L=(s1-s0)>180?1:0;return`M${a},${b}L${c},${d}A${r2},${r2} 0 ${L} 1 ${e},${f}L${g},${h}A${r1},${r1} 0 ${L} 0 ${a},${b}Z`};
+    let s='',ang=a0;
+    rows.forEach(r=>{const span=r.v/tot*sweep,s0=ang+padA/2,s1=ang+span-padA/2,am=(s0+s1)/2;ang+=span;
+      s+=`<path data-cat="${r.cat}" d="${wedge(r0+18,reach(r.v),s0,s1)}" fill="${r.c}"/>`;
+      const [nx,ny]=pt(r0+48,am);s+=`<text class="in" x="${nx}" y="${ny+10}" text-anchor="middle">${r.v}</text>`});
+    s+=`<circle cx="${cx}" cy="${cy}" r="${r0+10}" fill="#fff" stroke="#14213D" stroke-opacity=".25"/><circle cx="${cx}" cy="${cy}" r="${r0-30}" fill="none" stroke="#14213D" stroke-opacity=".25"/>`;
+    s+=`<defs><path id="fanRing" d="M${cx},${cy+r0-12} A${r0-12},${r0-12} 0 1 1 ${cx+0.01},${cy+r0-12}"/></defs><text class="arc"><textPath href="#fanRing" startOffset="3%">Households by WASH score · 2022 ·</textPath></text>`;
+    s+=`<text class="hub1" x="${cx}" y="${cy+14}" text-anchor="middle">${tot}</text><text class="hub2" x="${cx}" y="${cy+40}" text-anchor="middle">households</text>`;
+    const svg=document.getElementById('fanViz');svg.setAttribute('viewBox',`0 0 ${W} ${W}`);svg.innerHTML=s;
+    const parts=[];const focus=c=>parts.forEach(p=>p.show(c));
+    parts.push(chartFocus(svg),keyRows('fanKeys',rows,focus),linkedMap('mapFan','band',BL,'WASH score group',focus));
+    bindChart(svg,focus,c=>{const r=rows.find(x=>x.cat===c);return`<b>${r.l}</b><span class="s">${r.v} of 100 households · ${Math.round(r.v/tot*100)}%</span>`});
+  }
+
+  /* ---- how close to home tower ---- */
+  {
+    const desc={within:'Washing or bathing happens inside the room used for cooking and sleeping.',close:'Washing happens in the lane, at the entrance or in the space just outside.',converted:'A unit set aside and converted into a wash area.',away:'Washing and bathing happen away from the house.'};
+    const rows=GL.map(([k,l,c])=>({cat:k,l,c,v:H.filter(h=>h.near===k).length}));
+    const W=560,cx=280,hw=150,u=5,minH=28,gap=30,P=.10;
+    let y=40;const B=rows.map(r=>{const h=Math.max(minH,r.v*u);const o={...r,yt:y,yb:y+h};y+=h+gap;return o});
+    const Hh=y+10,horizon=B[2].yt-10,off=yy=>(yy-horizon)*P,pts=a=>a.map(p=>p.join(',')).join(' ');
+    let s='';
+    [...B].reverse().forEach(o=>{const ot=off(o.yt),ob=off(o.yb),dk=shade(o.c,-.62);
+      let g=`<g data-cat="${o.cat}">`;
+      if(ob<0)g+=`<polygon points="${pts([[cx-hw,o.yb],[cx,o.yb+ob],[cx+hw,o.yb],[cx,o.yb-ob]])}" fill="${dk}"/>`;
+      if(ot>0)g+=`<polygon points="${pts([[cx-hw,o.yt],[cx,o.yt-ot],[cx+hw,o.yt],[cx,o.yt+ot]])}" fill="${dk}"/>`;
+      g+=`<polygon points="${pts([[cx-hw,o.yt],[cx,o.yt+ot],[cx,o.yb+ob],[cx-hw,o.yb]])}" fill="${o.c}"/><polygon points="${pts([[cx,o.yt+ot],[cx+hw,o.yt],[cx+hw,o.yb],[cx,o.yb+ob]])}" fill="${shade(o.c,-.4)}"/>`;
+      if(o.v>=20)g+=`<text class="in" x="${cx-hw/2}" y="${(o.yt+o.yb)/2+12}" text-anchor="middle" style="font-size:44px">${o.v}</text>`;
+      s+=g+'</g>'});
+    const svg=document.getElementById('towerViz');svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.innerHTML=s;
+    const parts=[];const focus=c=>parts.forEach(p=>p.show(c));
+    parts.push(chartFocus(svg),keyRows('nearKeys',rows,focus),linkedMap('mapNear','near',GL,'Closest point of washing or bathing',focus));
+    bindChart(svg,focus,c=>{const r=rows.find(x=>x.cat===c);return`<b>${r.l}</b><span class="s">${r.v} of 100 households<br>${desc[c]}</span>`});
+  }
+}
+function setupHS(sec,n,onStep){
+  const stage=sec.querySelector('.stage'),track=sec.querySelector('.track'),prog=sec.querySelector('.progress');
+  prog.innerHTML=Array.from({length:n},()=>'<i></i>').join('');
+  const dots=[...prog.children];
+  let dist=0;
+  function size(){
+    dist=Math.max(0,track.scrollWidth-stage.clientWidth);
+    sec.style.height=(stage.clientHeight+dist)+'px';
+    update();
+  }
+  function update(){
+    const top=sec.getBoundingClientRect().top;
+    const p=dist?Math.min(1,Math.max(0,-top/dist)):0;
+    track.style.transform=`translate3d(${-p*dist}px,0,0)`;
+    const i=Math.round(p*(n-1));
+    dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+    onStep&&onStep(i);
+  }
+  addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',size);
+  sec.querySelectorAll('img').forEach(im=>im.complete||im.addEventListener('load',size));
+  size();
+}
+
+
+</script>
+
+</body>
+</html>

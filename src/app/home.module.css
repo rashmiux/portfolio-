@@ -1,0 +1,16 @@
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 50px;
+  scroll-margin-top: 40px;
+}
+
+@media (max-width: 760px) {
+  .work {
+    gap: 20px;
+    padding: 0 16px;
+  }
+}

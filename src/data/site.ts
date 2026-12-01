@@ -1,0 +1,61 @@
+// All homepage copy lives here — edit text without touching components.
+
+export const site = {
+  name: "Rashmi",
+  email: "rashmiasokan18@gmail.com",
+  headline: "I design clarity in complex systems",
+  headlineScramble: "clarity", // word in the headline that decodes from gibberish
+  tagline:
+    "I untangle revenue critical B2B complex workflows. I sit at the nexus of business, data, and product experience.",
+  previously: "Previously at SuperOps, Kynhood",
+  resumeUrl: "/resume.pdf", // drop your resume at public/resume.pdf
+};
+
+export const nav = [
+  { label: "Speaking engagements", href: "/speaking" },
+  { label: "Work", href: "/#work" },
+  { label: "Interests", href: "/interests" },
+];
+
+export const footerLinks = [
+  { label: "Speaking engagements", href: "/speaking" },
+  { label: "Ethnographic research", href: "/ethnographic-research/" },
+  { label: "Toilet mapping", href: "/toilet-mapping/" },
+];
+
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  tag: string;
+  company: string;
+  icon: string; // white-stroke SVG in public/icons
+  /** Set when the case study is a standalone page (e.g. password protected). */
+  href?: string;
+};
+
+export const work: CaseStudy[] = [
+  {
+    slug: "ai-native-product-adoption",
+    title: "Driving Product Adoption in an AI Native Product",
+    tag: "Product adoption",
+    company: "Stealth",
+    icon: "/icons/collection.svg",
+    href: "/case-studies/medlawgpt.html", // MedLawGPT, password protected
+  },
+  {
+    slug: "ticketing-churn-mitigation",
+    title:
+      "Mitigating churn risk by fixing communication vulnerability in ticketing",
+    tag: "Churn mitigation",
+    company: "SuperOps",
+    icon: "/icons/inbox-full.svg",
+  },
+  {
+    slug: "halopsa-integration",
+    title:
+      "Improved acquisition and product adoption by revamping HaloPSA integration",
+    tag: "Acquisition & adoption",
+    company: "SuperOps",
+    icon: "/icons/diagram-successor.svg",
+  },
+];

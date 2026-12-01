@@ -1,0 +1,29 @@
+.wrap {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Invisible copy of the real word: fixes the width of the slot. */
+.sizer {
+  visibility: hidden;
+}
+
+/* The jumble flows naturally and is centred over the real word. */
+.glyphs {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>MedLawGPT Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Delicious+Handrawn&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: "Cooper BT";
+  src: url("/fonts/CooperLtBT-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+:root {
+  --ink: #222222;
+  --wrong: #be0101;
+  --paper: #ffffff;
+  --font-head: "Cooper BT", "Fraunces", Georgia, serif;
+  --font-hand: "Delicious Handrawn", "Comic Sans MS", cursive;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  position: fixed;
+  inset: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  overflow-y: auto;
+  transition: background-color .25s ease;
+}
+.card.wrong { background: var(--wrong); }
+form { width: min(900px, 100%); }
+h1 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 50px);
+  line-height: 1.2;
+  margin: 0 0 clamp(32px, 9vh, 96px);
+}
+.field { position: relative; }
+.field input {
+  display: block;
+  width: 100%;
+  height: clamp(60px, 11vh, 96px);
+  border: 0;
+  border-radius: 10px;
+  background: var(--paper);
+  color: #111;
+  font-family: var(--font-hand);
+  font-size: clamp(22px, 2.2vw, 28px);
+  padding: 0 76px 0 28px;
+  outline: none;
+}
+.eye {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+}
+.eye:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.eye svg { width: 30px; height: 30px; }
+.eye svg[hidden] { display: none; }
+.card.wrong .eye { display: none; }
+.lines {
+  margin-top: clamp(36px, 9vh, 100px);
+  display: grid;
+  gap: 18px;
+  font-family: var(--font-hand);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.3;
+}
+.lines p { margin: 0; overflow-wrap: anywhere; }
+.lines a { color: inherit; text-decoration: none; }
+.lines a:hover, .lines a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.leave { opacity: 0; transition: opacity .25s ease; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .shake { animation: none; } .leave { transition: none; } }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <noscript><p>This page needs JavaScript to unlock.</p></noscript>
+  <form id="f" autocomplete="off" hidden>
+    <h1 id="t">This is password protected.</h1>
+    <div class="field">
+      <input id="pw" type="password" name="password" aria-labelledby="t" autocomplete="current-password" enterkeyhint="go" autofocus>
+      <button class="eye" id="eye" type="button" aria-label="Show password" aria-pressed="false">
+        <svg id="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-2.8 3.6M6.4 6.4C3.9 8.1 2.5 12 2.5 12s3.5 7 9.5 7c1.8 0 3.4-.6 4.7-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        <svg id="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <div class="lines">
+      <p id="try" hidden>Try again or</p>
+      <p>Request password: <a href="mailto:rashmiasokan18@gmail.com">rashmiasokan18@gmail.com</a></p>
+    </div>
+    <button class="sr" type="submit">Unlock</button>
+    <p class="sr" id="status" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<script>
+(function () {
+  var BUNDLE = 'medlawgpt.bundle', ITER = 600000, KEY = 'cs-unlock-' + BUNDLE;
+  var TITLE = 'This is password protected.', WRONG = 'Oops. Wrong password.';
+  var card = document.getElementById('card'), f = document.getElementById('f'), pw = document.getElementById('pw');
+  var t = document.getElementById('t'), tryLine = document.getElementById('try'), status = document.getElementById('status');
+  var eye = document.getElementById('eye'), eyeOn = document.getElementById('eye-on'), eyeOff = document.getElementById('eye-off');
+  var data = null, busy = false;                         // encrypted bundle: salt(16) | iv(12) | ciphertext+tag
+
+  function heading(text) { t.textContent = text; }
+  function setWrong(on) {
+    card.classList.toggle('wrong', on);
+    tryLine.hidden = !on;
+    heading(on ? WRONG : TITLE);
+    if (on) pw.setAttribute('aria-invalid', 'true'); else pw.removeAttribute('aria-invalid');
+  }
+
+  // show / hide password
+  eye.addEventListener('click', function () {
+    var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', String(show));
+    eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    // svg elements have no .hidden property, so toggle the attribute
+    eyeOn.toggleAttribute('hidden', !show); eyeOff.toggleAttribute('hidden', show);
+    pw.focus();
+  });
+  // typing again after a wrong attempt returns to the normal screen
+  pw.addEventListener('input', function () { if (card.classList.contains('wrong')) setWrong(false); });
+
+  if (!(window.crypto && crypto.subtle)) { f.hidden = false; heading('Open this page over https to unlock it.'); pw.disabled = true; return; }
+
+  var prefetch = fetch(BUNDLE).then(function (r) { if (!r.ok) throw new Error('bundle'); return r.arrayBuffer(); })
+    .then(function (b) { data = new Uint8Array(b); return data; });
+
+  function deriveKey(password, salt) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+    });
+  }
+  function decrypt(key) {
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, key, data.slice(28))
+      .then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
+  }
+  function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+
+  function open(bundle) {
+    var html = bundle.html, keys = Object.keys(bundle.assets).sort(function (a, b) { return b.length - a.length; });
+    keys.forEach(function (k) {
+      var a = bundle.assets[k], url = URL.createObjectURL(new Blob([b64(a.d)], { type: a.t }));
+      html = html.split(k).join(url);
+    });
+    document.open(); document.write(html); document.close();
+  }
+
+  function unlocked(key) {
+    return crypto.subtle.exportKey('raw', key).then(function (raw) {
+      try { sessionStorage.setItem(KEY, btoa(String.fromCharCode.apply(null, new Uint8Array(raw)))); } catch (e) {}
+    });
+  }
+
+  // already unlocked in this tab? skip the screen
+  prefetch.then(function () {
+    var saved = null; try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+    if (!saved) throw new Error('none');
+    return crypto.subtle.importKey('raw', b64(saved), { name: 'AES-GCM' }, false, ['decrypt']).then(decrypt);
+  }).then(open).catch(function () {
+    f.hidden = false; pw.focus();
+  });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var v = pw.value; if (!v) { pw.focus(); return; }
+    busy = true; pw.readOnly = true; heading('Unlocking…'); status.textContent = 'Unlocking';
+    prefetch.then(function () { return deriveKey(v, data.slice(0, 16)); }).then(function (key) {
+      return decrypt(key).then(function (bundle) { return unlocked(key).then(function () { card.classList.add('leave'); return new Promise(function (r) { setTimeout(r, 200); }); }).then(function () { open(bundle); }); });
+    }).catch(function (e2) {
+      busy = false; pw.readOnly = false;
+      if (e2 && e2.message === 'bundle') { heading('Could not load the page. Please refresh.'); status.textContent = 'Could not load the page.'; return; }
+      setWrong(true); status.textContent = 'Wrong password. Try again.';
+      pw.value = ''; pw.focus();
+      f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    });
+  });
+})();
+</script>
+</body>
+</html>
