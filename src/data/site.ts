@@ -8,8 +8,9 @@ export const site = {
   tagline:
     "I untangle revenue critical B2B complex workflows. I sit at the nexus of business, data, and product experience.",
   previously: "Previously at SuperOps, Kynhood",
+  footerNote:
+    "Thanks for stopping by and here are some cookies from me to you ! Have a good day !",
   resumeUrl: "/resume.pdf", // public/resume.pdf — replace the file to update it
-  resumeFileName: "Rashmi - Growth Product Designer.pdf", // name it downloads as
 };
 
 export const nav = [
@@ -18,8 +19,13 @@ export const nav = [
   { label: "Interests", href: "/interests" },
 ];
 
+export const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/rashmi.ux", icon: "/icons/footer/instagram.svg" },
+  { label: "X", href: "https://x.com/rashexplores", icon: "/icons/footer/x.svg" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/rashmi-asokan/", icon: "/icons/footer/linkedin.svg" },
+];
+
 export const footerLinks = [
-  { label: "Speaking engagements", href: "/speaking" },
   { label: "Ethnographic research", href: "/ethnographic-research/" },
   { label: "Toilet mapping", href: "/toilet-mapping/" },
 ];
