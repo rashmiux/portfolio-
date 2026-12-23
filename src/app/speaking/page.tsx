@@ -1,7 +1,44 @@
-import ComingSoon from "@/components/ComingSoon";
+import Image from "next/image";
+import { photos, talks } from "@/data/speaking";
+import styles from "./speaking.module.css";
 
 export const metadata = { title: "Speaking engagements — Rashmi" };
 
 export default function Page() {
-  return <ComingSoon title="Speaking engagements" />;
+  return (
+    <>
+      <ul className={styles.gallery} aria-label="Photos from talks">
+        {photos.map((photo, i) => (
+          <li key={photo.src} className={styles.card}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              priority={i < 4}
+              sizes="(max-width: 900px) 50vw, 300px"
+              className={styles.photo}
+            />
+          </li>
+        ))}
+      </ul>
+
+      <section className={styles.list} aria-labelledby="speaking-heading">
+        <h1 id="speaking-heading" className={styles.heading}>
+          Speaking engagements
+        </h1>
+        <ol className={styles.talks}>
+          {talks.map((talk) => (
+            <li key={talk.event} className={styles.talk}>
+              <div>
+                <h2 className={styles.event}>{talk.event}</h2>
+                <p className={styles.title}>{talk.title}</p>
+                {talk.note && <p className={styles.note}>{talk.note}</p>}
+              </div>
+              <p className={styles.date}>{talk.date}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
+  );
 }
