@@ -58,15 +58,6 @@
   line-height: 1;
 }
 
-.pages {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  margin-top: 32px;
-  font-size: 20px;
-}
-
 .cookie {
   flex-shrink: 0;
   width: 243px;

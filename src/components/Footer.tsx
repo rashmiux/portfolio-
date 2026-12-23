@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small decorative SVGs */
-import { footerLinks, site, socialLinks } from "@/data/site";
+import { site, socialLinks } from "@/data/site";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -28,17 +28,6 @@ export default function Footer() {
               <img src="/icons/footer/arrow.svg" alt="" width={26} height={26} />
             </a>
           </li>
-        </ul>
-
-        <ul className={styles.pages}>
-          {footerLinks.map((item) => (
-            <li key={item.href}>
-              {/* plain links: these are standalone HTML pages */}
-              <a href={item.href} className={styles.link}>
-                {item.label}
-              </a>
-            </li>
-          ))}
         </ul>
       </div>
 

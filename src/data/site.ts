@@ -25,11 +25,6 @@ export const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/rashmi-asokan/", icon: "/icons/footer/linkedin.svg" },
 ];
 
-export const footerLinks = [
-  { label: "Ethnographic research", href: "/ethnographic-research/" },
-  { label: "Toilet mapping", href: "/toilet-mapping/" },
-];
-
 export type CaseStudy = {
   slug: string;
   title: string;
