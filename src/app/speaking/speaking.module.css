@@ -18,6 +18,26 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
+/* Enlarge on hover or keyboard focus, only where there is a real pointer. */
+@media (hover: hover) and (min-width: 901px) {
+  .card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover,
+  .card:focus-visible {
+    z-index: 1;
+    transform: scale(1.5);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+  /* Outer cards grow inwards so they stay on screen. */
+  .card:nth-child(4n + 1) {
+    transform-origin: left center;
+  }
+  .card:nth-child(4n) {
+    transform-origin: right center;
+  }
+}
+
 .photo {
   object-fit: cover;
   border-radius: 10px;

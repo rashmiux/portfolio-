@@ -9,13 +9,13 @@ export default function Page() {
     <>
       <ul className={styles.gallery} aria-label="Photos from talks">
         {photos.map((photo, i) => (
-          <li key={photo.src} className={styles.card}>
+          <li key={photo.src} className={styles.card} tabIndex={0}>
             <Image
               src={photo.src}
               alt={photo.alt}
               fill
               priority={i < 4}
-              sizes="(max-width: 900px) 50vw, 300px"
+              sizes="(max-width: 900px) 50vw, 450px"
               className={styles.photo}
             />
           </li>
