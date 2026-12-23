@@ -1,0 +1,102 @@
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 48px 32px;
+  max-width: 1388px; /* four cards per row */
+  margin: 0 auto;
+  padding: 88px 50px 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  width: calc((100% - 96px) / 4);
+  aspect-ratio: 4 / 3;
+  border: 8px solid #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.photo {
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.list {
+  max-width: 1134px;
+  margin: 0 auto;
+  padding: 120px 20px 0;
+}
+
+.heading {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.talks {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  list-style: none;
+}
+
+.talk {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.event {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.title,
+.note {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.note {
+  max-width: 440px;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.date {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .gallery {
+    gap: 16px;
+    padding: 40px 16px 0;
+  }
+  .card {
+    width: calc((100% - 16px) / 2);
+    border-width: 5px;
+  }
+  .list {
+    padding-top: 64px;
+  }
+}
+
+@media (max-width: 600px) {
+  .talk {
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+  .event {
+    font-size: 21px;
+  }
+}
