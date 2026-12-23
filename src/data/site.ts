@@ -61,3 +61,23 @@ export const work: CaseStudy[] = [
     icon: "/icons/diagram-successor.svg",
   },
 ];
+
+// Interests page cards. Both open standalone data-story pages in public/.
+export const interests: CaseStudy[] = [
+  {
+    slug: "toilet-tales-city",
+    title: "Toilet Tales - the city",
+    tag: "Ethnographic research",
+    company: "IHE Delft, Netherlands - Greater Corp Chennai",
+    icon: "/icons/square-poll-vertical.svg",
+    href: "/toilet-mapping/",
+  },
+  {
+    slug: "toilet-tales-settlement",
+    title: "Toilet Tales - the settlement",
+    tag: "Ethnographic research",
+    company: "IHE Delft, Netherlands - Greater Corp Chennai",
+    icon: "/icons/house.svg",
+    href: "/ethnographic-research/",
+  },
+];
