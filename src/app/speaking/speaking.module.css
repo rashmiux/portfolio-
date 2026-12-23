@@ -72,6 +72,14 @@
   font-style: italic;
 }
 
+.watch {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .date {
   flex-shrink: 0;
   font-size: 16px;

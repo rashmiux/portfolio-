@@ -14,11 +14,13 @@ export const talks: {
   title: string;
   note?: string;
   date: string;
+  video?: string;
 }[] = [
   {
     event: "Google Developers Group - Dev Fest 2026",
     title: "Lessons from Building an AI Native Product ground up",
     date: "Oct 2026",
+    video: "https://youtu.be/gr0R25ZUd6Q",
   },
   {
     event: "Google Developers Group - Dev Fest 2025",
@@ -30,6 +32,7 @@ export const talks: {
     event: "Google Developers Group - Dev Fest 2024",
     title: "Dev Design Banter",
     date: "Oct 2024",
+    video: "https://youtu.be/9Lgp2N_Ooe8",
   },
   {
     event: "Madrasters Spotlight",
