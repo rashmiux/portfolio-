@@ -30,6 +30,16 @@ body {
   overflow-x: hidden;
 }
 
+/* Space between page content and the footer. Pages whose design has a
+   tighter gap add the class "footer-gap-tight" to their top element. */
+main {
+  padding-bottom: clamp(120px, 17vw, 245px);
+}
+
+main:has(.footer-gap-tight) {
+  padding-bottom: clamp(64px, 7vw, 96px);
+}
+
 a {
   color: inherit;
   text-decoration: none;

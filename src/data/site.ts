@@ -18,18 +18,21 @@ export const nav = [
   { label: "Interests", href: "/interests" },
 ];
 
-export const footerLinks = [
-  { label: "Speaking engagements", href: "/speaking" },
-  { label: "Ethnographic research", href: "/ethnographic-research/" },
-  { label: "Toilet mapping", href: "/toilet-mapping/" },
-];
+export const footer = {
+  note: "Thanks for stopping by and here are some cookies from me to you ! Have a good day !",
+  socials: [
+    { label: "Instagram", href: "https://www.instagram.com/rashmi.ux/", icon: "instagram" },
+    { label: "X", href: "https://x.com/rashexplores", icon: "x" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/rashmi-asokan/", icon: "linkedin" },
+  ] as const,
+};
 
 export type CaseStudy = {
   slug: string;
   title: string;
   tag: string;
   company: string;
-  icon: string; // white-stroke SVG in public/icons
+  icon: string; // white line-art SVG in public/icons
   /** Set when the case study is a standalone page (e.g. password protected). */
   href?: string;
 };
@@ -58,5 +61,25 @@ export const work: CaseStudy[] = [
     tag: "Acquisition & adoption",
     company: "SuperOps",
     icon: "/icons/diagram-successor.svg",
+  },
+];
+
+// Interests page cards. Both open standalone data-story pages in public/.
+export const interests: CaseStudy[] = [
+  {
+    slug: "toilet-tales-city",
+    title: "Toilet Tales - the city",
+    tag: "Ethnographic research",
+    company: "IHE Delft, Netherlands - Greater Corp Chennai",
+    icon: "/icons/square-poll-vertical.svg",
+    href: "/toilet-mapping/",
+  },
+  {
+    slug: "toilet-tales-settlement",
+    title: "Toilet Tales - the settlement",
+    tag: "Ethnographic research",
+    company: "IHE Delft, Netherlands - Greater Corp Chennai",
+    icon: "/icons/house.svg",
+    href: "/ethnographic-research/",
   },
 ];

@@ -1,32 +1,45 @@
+/* Space above the footer comes from <main> (globals.css). */
 .footer {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 32px;
   min-height: 300px;
-  margin-top: 245px;
-  padding: 56px 70px 72px;
+  padding: 52px 94px 52px 62px;
   background: var(--ink);
   color: var(--paper);
   border-radius: 28px 28px 0 0;
-  font-family: var(--font-hand);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .cta {
+  font-family: var(--font-hand);
   font-size: 32px;
   line-height: 1.2;
 }
 
-.links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 28px;
-  font-size: 22px;
+.note {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-.link {
+.row {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 40px;
+}
+
+.link,
+.resume {
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 4px;
@@ -34,15 +47,47 @@
 }
 
 .link:hover,
-.link:focus-visible {
+.link:focus-visible,
+.resume:hover,
+.resume:focus-visible {
   text-decoration-color: currentColor;
+}
+
+.social {
+  display: block;
+  line-height: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social:hover,
+.social:focus-visible {
+  transform: translateY(-3px);
+}
+
+.resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  font-family: var(--font-hand);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.cookie {
+  width: 245px;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+
+.footer:hover .cookie {
+  transform: rotate(-8deg);
 }
 
 @media (max-width: 760px) {
   .footer {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    margin-top: 120px;
+    grid-template-columns: 1fr;
+    gap: 28px;
     padding: 40px 20px 48px;
     min-height: 0;
     border-radius: 20px 20px 0 0;
@@ -51,9 +96,15 @@
     font-size: 24px;
     overflow-wrap: anywhere;
   }
-  .links {
-    align-items: flex-start;
-    gap: 16px;
-    font-size: 20px;
+  .note {
+    font-size: 14px;
+  }
+  .row {
+    margin-top: 28px;
+    gap: 16px 22px;
+  }
+  .cookie {
+    width: 140px;
+    justify-self: end;
   }
 }

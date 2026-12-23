@@ -30,7 +30,7 @@ lock/
 scripts/build-locks.mjs   writes public/case-studies/<name>.html from the template
 ```
 
-Text changes on the homepage happen in `src/data/site.ts`.
+Text changes happen in `src/data/site.ts`: homepage copy, case-study cards, Interests cards, and the footer note and social links.
 
 ## Standalone pages
 
