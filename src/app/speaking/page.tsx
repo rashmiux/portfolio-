@@ -33,6 +33,17 @@ export default function Page() {
                 <h2 className={styles.event}>{talk.event}</h2>
                 <p className={styles.title}>{talk.title}</p>
                 {talk.note && <p className={styles.note}>{talk.note}</p>}
+                {talk.video && (
+                  <a
+                    href={talk.video}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.watch}
+                    aria-label={`Watch the talk: ${talk.title} (opens YouTube in a new tab)`}
+                  >
+                    Watch the talk
+                  </a>
+                )}
               </div>
               <p className={styles.date}>{talk.date}</p>
             </li>
