@@ -18,7 +18,7 @@ export default function Header() {
             </li>
           ))}
           <li>
-            <a href={site.resumeUrl} download={site.resumeFileName} className={styles.link}>
+            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className={styles.link}>
               Resume
             </a>
           </li>
